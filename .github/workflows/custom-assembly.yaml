@@ -9,7 +9,7 @@
 #   2. The following repository variables set:
 #      - CHAINGUARD_IDENTITY : full identity ID (e.g., <org-id>/<identity-id>)
 #      - CHAINGUARD_ORG      : your Chainguard organization name
-#      - CHAINGUARD_REPO     : the source repo name (e.g., "node")
+#      - CHAINGUARD_REPO     : the custom image repo name (e.g., "custom-node-icu")
 #      - CUSTOM_IMAGE        : registry path (e.g., cgr.dev/<org>/custom-node-icu)
 # ============================================================================
 
@@ -56,7 +56,6 @@ jobs:
             -f ca-overlay/node-icu.yaml \
             --parent "${{ vars.CHAINGUARD_ORG }}" \
             --repo "${{ vars.CHAINGUARD_REPO }}" \
-            --save-as custom-node-icu \
             --yes
 
   verify-image:
